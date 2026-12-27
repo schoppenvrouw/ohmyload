@@ -25,7 +25,7 @@ h1 em{display:block;text-shadow:none}
 p{margin:0 0 12px;max-width:390px}
 section{grid-column:2;grid-row:1/3;align-self:center;min-width:0;background:radial-gradient(#edba39 1px,transparent 1.5px) 0 0/7px 7px,#ffe578;padding:clamp(12px,2vw,24px);border:3px solid;box-shadow:6px 6px}
 #stage{aspect-ratio:1;display:grid;place-items:center;touch-action:pan-y}
-#panel{display:block;background-repeat:no-repeat;cursor:zoom-in}
+#panel{display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4%;cursor:zoom-in}#panel span{background-repeat:no-repeat;flex:none}
 .controls{margin-top:16px;font-weight:900;font-size:16px}
 .controls button,.download{border:2px solid #201c1a;box-shadow:3px 3px #201c1a;background:#fffdf6;border-radius:8px}
 .controls button{width:62px;font-size:25px}
@@ -55,11 +55,17 @@ footer{border-top:2px solid;padding:20px 0;font-size:14px;font-weight:700}
 const frames=[[5,116,310,304],[326,116,302,304],[639,116,306,304],[5,430,310,301],[326,430,302,301],[639,430,306,301],[5,741,305,320],[321,741,299,320],[631,741,314,320],[5,1072,272,278],[291,1072,654,278],[5,1361,940,293]];
 const el=id=>document.getElementById(id);
 let i=0,lang=location.hash==='#nl'||(!location.hash&&navigator.language.startsWith('nl'))?'nl':'en';
+const slides=frames.slice(0,10).map(frame=>[frame]);
+slides.push(frames.slice(10));
 function show(n){
-i=Math.min(11,Math.max(0,n));
-const [x,y,w,h]=frames[i],size=Math.max(w,h),p=el('panel');
-Object.assign(p.style,{width:w/size*100+'%',height:h/size*100+'%',backgroundImage:'url('+lang+'.png)',backgroundSize:948/w*100+'% '+1660/h*100+'%',backgroundPosition:x/(948-w)*100+'% '+y/(1660-h)*100+'%'});
-el('count').textContent=(i+1)+' / 12';el('prev').disabled=!i;el('next').disabled=i===11;
+i=Math.min(slides.length-1,Math.max(0,n));
+el('panel').replaceChildren(...slides[i].map(([x,y,w,h])=>{
+ const part=document.createElement('span'),size=Math.max(w,h);
+ Object.assign(part.style,{width:w/size*100+'%',height:h/size*100+'%',backgroundImage:'url('+lang+'.png)',backgroundSize:948/w*100+'% '+1660/h*100+'%',backgroundPosition:x/(948-w)*100+'% '+y/(1660-h)*100+'%'});
+ return part;
+}));
+el('count').textContent=(i+1)+' / '+slides.length;
+el('prev').disabled=!i;el('next').disabled=i===slides.length-1;
 }
 function translate(l){
 lang=l;document.documentElement.lang=l;const nl=l==='nl';
@@ -83,5 +89,6 @@ el('panel').onclick=e=>{if(swipe){e.preventDefault();swipe=false}};
 translate(lang);
 </script>
 </html>
+
 
 
