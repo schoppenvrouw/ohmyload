@@ -1,6 +1,31 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+const consentKey = 'ohmyload:analytics:v1';
+let analyticsChoice;
+try { analyticsChoice = localStorage.getItem(consentKey); } catch {}
+let analyticsActive = false;
+function enableAnalytics() {
+  if (analyticsActive) return;
+  analyticsActive = true;
+  gtag('consent','default',{
+    analytics_storage:'granted', ad_storage:'denied',
+    ad_user_data:'denied', ad_personalization:'denied'
+  });
+  gtag('set',{cookie_domain:'none',cookie_path:'/ohmyload/',cookie_prefix:'oml',
+    allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('js', new Date());
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WVCJFJWL';
+  document.head.appendChild(tag);
+}
+if (analyticsChoice === 'yes') enableAnalytics();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Mental Christmas — Oh My Load!</title>
 <meta name="description" content="One little text. A month of planning. Read Merry Mental Christmas and download the free printable comic in English or Dutch.">
@@ -44,7 +69,7 @@ footer{flex-wrap:wrap;gap:8px}
 #consent a{text-decoration:underline}
 #consent button:hover{background:#ffed93}
 </style>
-<header><div class="logo">Oh My <em>Load!</em></div><nav aria-label="Language"><button id="en">EN</button><button id="nl">NL</button></nav></header>
+</head><body><header><div class="logo">Oh My <em>Load!</em></div><nav aria-label="Language"><button id="en">EN</button><button id="nl">NL</button></nav></header>
 <main>
 <div class="intro"><span class="tag" id="tag"></span>
 <h1>Merry <em>Mental</em> Christmas</h1>
@@ -105,8 +130,5 @@ el('stage').ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs
 el('panel').onclick=e=>{if(swipe){e.preventDefault();swipe=false}};
 translate(lang);
 </script>
-<script src="analytics.js"></script>
+<script src="analytics.js?v=gtm1"></script></body>
 </html>
-
-
-
