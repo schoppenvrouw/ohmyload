@@ -35,6 +35,14 @@ button:disabled{opacity:.42;cursor:default}
 .download span{font-size:14px}.download:hover,.controls button:enabled:hover{transform:translate(-1px,-2px)}
 footer{border-top:2px solid;padding:20px 0;font-size:14px;font-weight:700}
 @media(max-width:760px){main{display:block;padding:26px 0}section{margin:20px 0 28px}header{padding:15px 0}h1{font-size:clamp(29px,8.5vw,54px);margin:14px 0 12px}h1 em{display:inline;text-shadow:none}body{font-size:16px}.download{max-width:none}.tag{font-size:12px}nav button{padding:0 10px}h1{max-width:11em}.controls{margin-top:10px}}
+footer{flex-wrap:wrap;gap:8px}
+#privacy{text-decoration:underline}
+#consent{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,510px);background:#fffdf6;padding:16px;border:2px solid;box-shadow:4px 4px;z-index:2;font-size:15px;max-height:85vh;overflow:auto}
+#consent p{max-width:none}
+#consent div{display:flex;gap:12px}
+#consent button{flex:1;background:#ffdd47;border:2px solid;border-radius:8px}
+#consent a{text-decoration:underline}
+#consent button:hover{background:#ffed93}
 </style>
 <header><div class="logo">Oh My <em>Load!</em></div><nav aria-label="Language"><button id="en">EN</button><button id="nl">NL</button></nav></header>
 <main>
@@ -50,7 +58,11 @@ footer{border-top:2px solid;padding:20px 0;font-size:14px;font-weight:700}
 <a class="download" href="Merry-Mental-Christmas-NL.pdf" download lang="nl">Nederlands <span>Download A4 PDF ↓</span></a>
 </div>
 </main>
-<footer><span>© Oh My Load!</span><a id="full" href="en.png" target="_blank" rel="noopener"></a></footer>
+<footer><span>© Oh My Load!</span><button id="privacy" aria-controls="consent"></button><a id="full" href="en.png" target="_blank" rel="noopener"></a></footer>
+<aside id="consent" hidden aria-label="Google Analytics">
+<p><span id="notice"></span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" id="details"></a></p>
+<div><button id="decline"></button><button id="allow"></button></div>
+</aside>
 <script>
 const frames=[[5,116,310,304],[326,116,302,304],[639,116,306,304],[5,430,310,301],[326,430,302,301],[639,430,306,301],[5,741,305,320],[321,741,299,320],[631,741,314,320],[5,1072,272,278],[291,1072,654,278],[5,1361,940,293]];
 const el=id=>document.getElementById(id);
@@ -69,6 +81,11 @@ el('prev').disabled=!i;el('next').disabled=i===slides.length-1;
 }
 function translate(l){
 lang=l;document.documentElement.lang=l;const nl=l==='nl';
+el('privacy').textContent=nl?'Cookiekeuze':'Cookie settings';
+el('notice').textContent=nl?'Mogen we met Google Analytics en cookies bezoeken en klikken op de pdf’s meten? Je kunt je keuze onderaan wijzigen.':'May we use Google Analytics cookies to measure visits and PDF clicks? You can change your choice in the footer.';
+el('details').textContent=nl?'Hoe Google gegevens gebruikt':'How Google uses data';
+el('allow').textContent=nl?'Toestaan':'Allow';
+el('decline').textContent=nl?'Weigeren':'Decline';
 for(const id of ['nl','en'])el(id).setAttribute('aria-pressed',id===l);
 el('tag').textContent=nl?'Strip 01 · Mental load':'Comic 01 · Mental load';
 el('lead').textContent=nl?'Het begint met één berichtje. “Komen jullie met kerst?”':'It starts with one little text. “Coming over for Christmas?”';
@@ -88,6 +105,7 @@ el('stage').ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs
 el('panel').onclick=e=>{if(swipe){e.preventDefault();swipe=false}};
 translate(lang);
 </script>
+<script src="analytics.js"></script>
 </html>
 
 
