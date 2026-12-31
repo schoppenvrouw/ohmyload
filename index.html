@@ -27,39 +27,40 @@ function enableAnalytics() {
 if (analyticsChoice === 'yes') enableAnalytics();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merry Mental Christmas — Oh My Load!</title>
-<meta name="description" content="One little text. A month of planning. Read Merry Mental Christmas and download the free printable comic in English or Dutch.">
-<meta property="og:image" content="https://schoppenvrouw.github.io/ohmyload/en.png">
+<title>Oh My Load! — Free printable comics</title>
+<meta name="description" content="Read Take It Easy! and Merry Mental Christmas. Download free A4 comics about the mental load in English or Dutch.">
+<meta property="og:image" content="https://www.ohmyload.be/Op-uw-gemak-EN.png">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#201c1a;background:#fff9e9;font:18px/1.45 system-ui,sans-serif}
 header,footer,main{max-width:1120px;width:90%;margin:auto}
 header,footer,nav,.controls,.download{display:flex;align-items:center;justify-content:space-between}
 header{padding:25px 0;border-bottom:3px solid}
 @font-face{font-family:Lilita;src:url("lilita-one.woff2") format("woff2");font-weight:400;font-display:swap}
-.logo,h1{font-family:Lilita,"Trebuchet MS",sans-serif;font-weight:400;line-height:1.04;text-transform:uppercase}
-.logo em,h1 em{font-style:normal}
+.logo,h2{font-family:Lilita,"Trebuchet MS",sans-serif;font-weight:400;line-height:1.04;text-transform:uppercase}
+.logo em,h2 em{font-style:normal}
 .logo{font-size:clamp(21px,6.8vw,42px);letter-spacing:.025em;word-spacing:.04em;white-space:nowrap}em{color:#d62923}
 button,a{color:inherit;cursor:pointer;font:inherit;font-weight:800;text-decoration:none}
 button{border:0;background:transparent;min-height:44px;min-width:44px}
 nav{border:2px solid;border-radius:30px;overflow:hidden;font-size:15px}
 nav button{padding:0 15px}button[aria-pressed=true]{background:#201c1a;color:white}
-main{display:grid;grid-template-columns:1fr 1fr;gap:14px 7%;align-content:center;padding:clamp(36px,6vw,82px) 0}
-.intro{align-self:end}.tag{display:inline-block;font-size:14px;text-transform:uppercase;font-weight:900;letter-spacing:.08em;background:#ffdd47;border:2px solid;padding:4px 12px;transform:rotate(-2deg)}
-h1{font-size:clamp(46px,6.4vw,82px);margin:24px 0 16px}
-h1 em{display:block;text-shadow:none}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 6%;padding:36px 0}
+article{min-width:0}
+.tag{display:inline-block;font-size:14px;text-transform:uppercase;font-weight:900;letter-spacing:.08em;background:#ffdd47;border:2px solid;padding:4px 12px;transform:rotate(-2deg)}
+h2{font-size:clamp(26px,3.8vw,47px);margin:18px 0 10px}
+.intro p{max-width:none;min-height:3em}
 p{margin:0 0 12px;max-width:390px}
-section{grid-column:2;grid-row:1/3;align-self:center;min-width:0;background:radial-gradient(#edba39 1px,transparent 1.5px) 0 0/7px 7px,#ffe578;padding:clamp(12px,2vw,24px);border:3px solid;box-shadow:6px 6px}
-#stage{aspect-ratio:1;display:grid;place-items:center;touch-action:pan-y}
-#panel{display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4%;cursor:zoom-in}#panel span{background-repeat:no-repeat;flex:none}
+section{min-width:0;background:radial-gradient(#edba39 1px,transparent 1.5px) 0 0/7px 7px,#ffe578;padding:clamp(12px,2vw,24px);border:3px solid;box-shadow:6px 6px}
+.stage{aspect-ratio:1;display:grid;place-items:center;touch-action:pan-y}
+.panel{display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4%;cursor:zoom-in}.panel span{background-repeat:no-repeat;flex:none}
 .controls{margin-top:16px;font-weight:900;font-size:16px}
 .controls button,.download{border:2px solid #201c1a;box-shadow:3px 3px #201c1a;background:#fffdf6;border-radius:8px}
 .controls button{width:62px;font-size:25px}
 button:disabled{opacity:.42;cursor:default}
-.download{max-width:400px;padding:12px 18px;margin:12px 0;font-size:17px}
+.download{max-width:none;padding:12px 18px;margin:12px 0;font-size:17px}
 .download:first-child{background:#d62923;color:white}
 .download span{font-size:14px}.download:hover,.controls button:enabled:hover{transform:translate(-1px,-2px)}
 footer{border-top:2px solid;padding:20px 0;font-size:14px;font-weight:700}
-@media(max-width:760px){main{display:block;padding:26px 0}section{margin:20px 0 28px}header{padding:15px 0}h1{font-size:clamp(29px,8.5vw,54px);margin:14px 0 12px}h1 em{display:inline;text-shadow:none}body{font-size:16px}.download{max-width:none}.tag{font-size:12px}nav button{padding:0 10px}h1{max-width:11em}.controls{margin-top:10px}}
+@media(max-width:760px){main{grid-template-columns:100%;padding:26px 0}section{margin:20px 0 28px}header{padding:15px 0}h2{font-size:clamp(24px,7vw,48px);margin:14px 0 12px}h2 em{display:inline;text-shadow:none}body{font-size:16px}.download{max-width:none}.tag{font-size:12px}nav button{padding:0 10px}.intro p{min-height:0}.controls{margin-top:10px}}
 footer{flex-wrap:wrap;gap:8px}
 #privacy{text-decoration:underline}
 #consent{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,510px);background:#fffdf6;padding:16px;border:2px solid;box-shadow:4px 4px;z-index:2;font-size:15px;max-height:85vh;overflow:auto}
@@ -68,22 +69,42 @@ footer{flex-wrap:wrap;gap:8px}
 #consent button{flex:1;background:#ffdd47;border:2px solid;border-radius:8px}
 #consent a{text-decoration:underline}
 #consent button:hover{background:#ffed93}
+.full{display:block;text-align:center;text-decoration:underline;font-size:15px;margin-top:16px}
+.links{margin-top:22px}
+.panel{position:absolute;inset:0}
+.stage{position:relative}
+@media(max-width:360px){.download{padding:10px;font-size:15px}.download span{font-size:12px}}
 </style>
-</head><body><header><div class="logo">Oh My <em>Load!</em></div><nav aria-label="Language"><button id="en">EN</button><button id="nl">NL</button></nav></header>
+</head><body><header><h1 class="logo" style="margin:0">Oh My <em>Load!</em></h1><nav aria-label="Language"><button id="en">EN</button><button id="nl">NL</button></nav></header>
 <main>
-<div class="intro"><span class="tag" id="tag"></span>
-<h1>Merry <em>Mental</em> Christmas</h1>
-<p id="lead"></p></div>
-<section aria-label="Comic">
-<div id="stage"><a id="panel" target="_blank" rel="noopener" href="en.png"></a></div>
-<div class="controls"><button id="prev">←</button><span aria-live="polite" id="count"></span><button id="next">→</button></div>
+<article id="comic-02" aria-labelledby="title-02">
+<div class="intro"><span class="tag">Comic 02 · Mental load</span>
+<h2 id="title-02">Take It <em>Easy!</em></h2><p class="lead"></p></div>
+<section aria-labelledby="title-02">
+<div class="stage"><a class="panel" target="_blank" rel="noopener" href="Op-uw-gemak-EN.png"></a></div>
+<div class="controls"><button class="prev">←</button><span aria-live="polite" class="count"></span><button class="next">→</button></div>
 </section>
-<div id="links">
+<div class="links">
+<a class="download" href="Op-uw-gemak-EN.pdf" download lang="en">English <span>Download A4 PDF ↓</span></a>
+<a class="download" href="Op-uw-gemak-NL.pdf" download lang="nl">Nederlands <span>Download A4 PDF ↓</span></a>
+</div>
+<a class="full" href="Op-uw-gemak-EN.png" target="_blank" rel="noopener">View full comic ↗</a>
+</article>
+<article id="comic-01" aria-labelledby="title-01">
+<div class="intro"><span class="tag">Comic 01 · Mental load</span>
+<h2 id="title-01">Merry <em>Mental</em> Christmas</h2><p class="lead"></p></div>
+<section aria-labelledby="title-01">
+<div class="stage"><a class="panel" target="_blank" rel="noopener" href="en.png"></a></div>
+<div class="controls"><button class="prev">←</button><span aria-live="polite" class="count"></span><button class="next">→</button></div>
+</section>
+<div class="links">
 <a class="download" href="Merry-Mental-Christmas-EN.pdf" download lang="en">English <span>Download A4 PDF ↓</span></a>
 <a class="download" href="Merry-Mental-Christmas-NL.pdf" download lang="nl">Nederlands <span>Download A4 PDF ↓</span></a>
 </div>
+<a class="full" href="en.png" target="_blank" rel="noopener">View full comic ↗</a>
+</article>
 </main>
-<footer><span>© Oh My Load!</span><button id="privacy" aria-controls="consent"></button><a id="full" href="en.png" target="_blank" rel="noopener"></a></footer>
+<footer><span>© Oh My Load!</span><button id="privacy" aria-controls="consent"></button></footer>
 <aside id="consent" hidden aria-label="Google Analytics">
 <p><span id="notice"></span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" id="details"></a></p>
 <div><button id="decline"></button><button id="allow"></button></div>
@@ -91,19 +112,50 @@ footer{flex-wrap:wrap;gap:8px}
 <script>
 const frames=[[5,116,310,304],[326,116,302,304],[639,116,306,304],[5,430,310,301],[326,430,302,301],[639,430,306,301],[5,741,305,320],[321,741,299,320],[631,741,314,320],[5,1072,272,278],[291,1072,654,278],[5,1361,940,293]];
 const el=id=>document.getElementById(id);
-let i=0,lang=location.hash==='#nl'||(!location.hash&&navigator.language.startsWith('nl'))?'nl':'en';
-const slides=frames.slice(0,10).map(frame=>[frame]);
-slides.push(frames.slice(10));
+let lang=location.hash==='#nl'||(!location.hash&&navigator.language.startsWith('nl'))?'nl':'en';
+const christmas=frames.slice(0,10).map(frame=>[frame]);
+christmas.push(frames.slice(10));
+const eve=[[[1,0,946,398]],[[2,401,309,380]],[[316,401,288,380]],[[610,401,337,380]],
+ [[2,784,293,324]],[[299,784,349,324]],[[652,784,295,324]],
+ [[2,1111,442,263],[449,1111,498,263]],[[2,1377,945,280]]];
+function reader(id,slides){
+ const root=el('comic-'+id), get=cls=>root.querySelector('.'+cls);
+ const latest=id==='02';
+ let i=0;
 function show(n){
 i=Math.min(slides.length-1,Math.max(0,n));
-el('panel').replaceChildren(...slides[i].map(([x,y,w,h])=>{
- const part=document.createElement('span'),size=Math.max(w,h);
- Object.assign(part.style,{width:w/size*100+'%',height:h/size*100+'%',backgroundImage:'url('+lang+'.png)',backgroundSize:948/w*100+'% '+1660/h*100+'%',backgroundPosition:x/(948-w)*100+'% '+y/(1660-h)*100+'%'});
+const parts=slides[i];
+get('panel').replaceChildren(...parts.map(([x,y,w,h])=>{
+ const part=document.createElement('span'),size=Math.max(w,h)*(latest && parts.length===2?1.18:1);
+ Object.assign(part.style,{width:w/size*100+'%',height:h/size*100+'%',backgroundImage:'url('+get('panel').getAttribute('href')+')',backgroundSize:948/w*100+'% '+(latest && lang==='nl'?1659:1660)/h*100+'%',backgroundPosition:x/(948-w)*100+'% '+y/((latest && lang==='nl'?1659:1660)-h)*100+'%'});
  return part;
 }));
-el('count').textContent=(i+1)+' / '+slides.length;
-el('prev').disabled=!i;el('next').disabled=i===slides.length-1;
+get('count').textContent=(i+1)+' / '+slides.length;
+get('prev').disabled=!i;get('next').disabled=i===slides.length-1;
 }
+get('next').onclick=()=>show(i+1);get('prev').onclick=()=>show(i-1);
+root.onkeydown=e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
+let start,swipe=false;
+get('stage').ontouchstart=e=>{start=e.touches[0].clientX;swipe=false};
+get('stage').ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45){swipe=true;show(i+Math.sign(d))}};
+get('panel').onclick=e=>{if(swipe){e.preventDefault();swipe=false}};
+
+ return nl=>{
+  get('tag').textContent=(nl?'Strip ':'Comic ')+id+' · Mental load';
+  if(latest)root.querySelector('h2').innerHTML=nl?'Op uw <em>gemak!</em>':'Take It <em>Easy!</em>';
+  get('lead').textContent=latest
+    ?(nl?'“Vanavond moet ge eens niks doen.” Ze probeert al een halfuur haar mascara op te doen.':'“You won’t have to lift a finger.” She’s been trying to put on mascara for half an hour.')
+    :(nl?'Het begint met één berichtje. “Komen jullie met kerst?”':'It starts with one little text. “Coming over for Christmas?”');
+  get('full').textContent=nl?'Hele strip bekijken ↗':'View full comic ↗';
+  get('panel').href=get('full').href=latest?'Op-uw-gemak-'+lang.toUpperCase()+'.png':lang+'.png';
+  get('panel').ariaLabel=get('full').textContent+' '+root.querySelector('h2').textContent;
+  get('prev').ariaLabel=nl?'Vorige prent':'Previous panel';
+  get('next').ariaLabel=nl?'Volgende prent':'Next panel';
+  get('links').prepend(root.querySelector('.download[lang='+lang+']'));
+  show(i);
+ };
+}
+const readers=[reader('02',eve),reader('01',christmas)];
 function translate(l){
 lang=l;document.documentElement.lang=l;const nl=l==='nl';
 el('privacy').textContent=nl?'Cookiekeuze':'Cookie settings';
@@ -112,22 +164,11 @@ el('details').textContent=nl?'Hoe Google gegevens gebruikt':'How Google uses dat
 el('allow').textContent=nl?'Toestaan':'Allow';
 el('decline').textContent=nl?'Weigeren':'Decline';
 for(const id of ['nl','en'])el(id).setAttribute('aria-pressed',id===l);
-el('tag').textContent=nl?'Strip 01 · Mental load':'Comic 01 · Mental load';
-el('lead').textContent=nl?'Het begint met één berichtje. “Komen jullie met kerst?”':'It starts with one little text. “Coming over for Christmas?”';
-el('full').textContent=nl?'Hele strip bekijken ↗':'View full comic ↗';
-el('panel').href=el('full').href=l+'.png';
-el('panel').ariaLabel=el('full').textContent;
-el('prev').ariaLabel=nl?'Vorige prent':'Previous panel';el('next').ariaLabel=nl?'Volgende prent':'Next panel';
-el('links').prepend(document.querySelector('.download[lang='+l+']'));show(i)
+document.title=nl?'Oh My Load! — Gratis strips om af te drukken':'Oh My Load! — Free printable comics';
+readers.forEach(update=>update(nl));
 }
-for(const id of ['nl','en'])el(id).onclick=()=>{location.hash=id;translate(id)};
+for(const id of ['nl','en'])el(id).onclick=()=>{location.hash=id};
 window.onhashchange=()=>translate(location.hash==='#nl'?'nl':'en');
-el('next').onclick=()=>show(i+1);el('prev').onclick=()=>show(i-1);
-document.onkeydown=e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
-let start,swipe=false;
-el('stage').ontouchstart=e=>{start=e.touches[0].clientX;swipe=false};
-el('stage').ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45){swipe=true;show(i+Math.sign(d))}};
-el('panel').onclick=e=>{if(swipe){e.preventDefault();swipe=false}};
 translate(lang);
 </script>
 <script src="analytics.js?v=gtm1"></script></body>
